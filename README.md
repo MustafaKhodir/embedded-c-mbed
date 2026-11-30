@@ -108,7 +108,7 @@ The source code is private. Selected parts are available to employers for techni
 
 Both with captions:
 
-https://github.com/user-attachments/assets/1ef8d3b8-2ff3-47e4-930b-e2adc2f47870
+https://github.com/user-attachments/assets/423c9a17-01c9-4880-8fcf-d60c0b698775
 
 The same video is in the repo as [embedded-c-demo.mp4](media/demo/embedded-c-demo.mp4) (50 s).
 
