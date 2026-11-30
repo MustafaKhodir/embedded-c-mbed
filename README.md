@@ -20,17 +20,17 @@ Two programs. The first is a guessing game in C++ that runs on an ARM mbed board
 - Counts whole word matches only, so "prison" does not match inside "imprisoned".
 - Prints a table sorted by count, highest first, and writes the same table to Results.txt, along with how long the search took.
 
-On the sample text, which is a 361 KB file of film reviews, the twelve keywords are counted in about 0.04 seconds.
+On the sample text, which is a 361 KB file of film reviews, the twelve keywords are counted in about 0.05 seconds.
 
 ## My role
 
-Both programs are solo work. I designed the game flow and the flowchart, wrote the board code and the PC code, wired up the game to the keypad, LCD and LED bar, and tested it on the real board. For the keyword counter I chose the linked list design and the one pass matching approach and wrote all the code.
+Both programs are solo work. I designed the game flow and the flowchart, wrote the board code and the PC code, wired up the game to the keypad, LCD and LED bar, and tested it on the real board. The board photos come from an earlier version that accepted 0 to 30. The final 1 to 30 version is shown running in the PC simulation in the demo. For the keyword counter I chose the linked list design and the one pass matching approach and wrote all the code.
 
 ## How it works
 
 ### Guessing game, board side
 
-The board code is in `guessing_game/mbed_game.cpp`, written for the mbed online compiler with the mbed and TextLCD libraries.
+The board code is in `outline/guessing_game/mbed_game.cpp`, written in the Keil online compiler with the mbed and TextLCD libraries.
 
 The keypad has 16 keys in 4 rows and 4 columns. The code picks a column by writing its number, 0 to 3, as a binary value on the three column select lines, then checks the four row lines, so three lines are enough to scan all four columns. A lookup table turns the row and column into the character printed on the key. Writing a 16 bit pattern to the shift register lights the LED bar.
 
@@ -74,30 +74,17 @@ flowchart TD
 
 ### Serial messages
 
-An example exchange, using the exact strings in the board code and the PC program. Lines from the board are marked board, lines typed on the PC are marked PC.
-
-```text
-board: Game_Begins
-board: Enter your guess:
-PC:    20
-board: Guess is too high.
-board: Enter your guess:
-PC:    12
-board: Guess is too low.
-board: Enter your guess:
-PC:    16
-board: Your score is 3.
-```
+An example exchange, using the exact strings in the board code and the PC program. The board sends "Game_Begins" and then "Enter your guess:". The PC sends 20 and the board answers "Guess is too high.". After 12 it answers "Guess is too low.", and after 16, the secret number, it answers "Your score is 3.".
 
 If the PC sends something that is not a clean number, including a number with extra characters after it like 12abc, the board answers "That is not a number, try again.", and a number outside 1 to 30 gets "Number not in range (1 to 30), try again.". Neither counts as a guess.
 
 ### Guessing game, PC side
 
-`guessing_game/pc_host.c` opens the serial port using the rs232 library, waits for the Game_Begins line, then loops: ask for a guess, send it, print the board's answer. Serial text can arrive in pieces, so it collects each reply until the board has finished it before acting on it. It stops when it sees "Your score is" or "Game over".
+`outline/guessing_game/pc_host.c` opens the serial port using the rs232 library, waits for the Game_Begins line, then loops: ask for a guess, send it, print the board's answer. Serial text can arrive in pieces, so it collects each reply until the board has finished it before acting on it. It stops when it sees "Your score is" or "Game over".
 
 ### Keyword counter
 
-`task_handler/task_handler.c` keeps the keywords in a doubly linked list. Each node holds the word, a count, and an index that records how much of the word has been matched so far. The search reads the big file one character at a time and feeds every character to every keyword's matcher, so the file is only read once no matter how many keywords there are. A match only counts when the character before the word and the character after it are not letters. At the end the list is sorted by count by repeatedly pulling out the node with the biggest count.
+`outline/task_handler/task_handler.c` keeps the keywords in a doubly linked list. Each node holds the word, a count, and an index that records how much of the word has been matched so far. The search reads the big file one character at a time and feeds every character to every keyword's matcher, so the file is only read once no matter how many keywords there are. A match only counts when the character before the word and the character after it are not letters. At the end the list is sorted by count by repeatedly pulling out the node with the biggest count.
 
 ## Source code
 

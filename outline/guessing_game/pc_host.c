@@ -10,8 +10,7 @@
 // your score, game over).
 //
 // The serial port code comes from the rs232 library by Teunis van Beelen
-// (rs232.c and rs232.h, see the README for where to get it). Put those two
-// files next to this one and build with:
+// (rs232.c and rs232.h), compiled together with this file.
 //
 // Run it with the port number as the argument, for example on Windows COM18 is
 // port 17 in this library (numbering starts at 0, see rs232.h):
