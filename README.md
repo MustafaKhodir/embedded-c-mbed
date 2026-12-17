@@ -16,7 +16,7 @@ Two programs. The first is a guessing game in C++ that runs on an ARM mbed board
 
 ### Keyword counter
 
-- Asks for two file names: a keyword list (one word per line) and the text to search. Press Enter to use the sample files in the data folder.
+- Asks for two file names: a keyword list (one word per line) and the text to search. Press Enter to use the default sample files.
 - Counts whole word matches only, so "prison" does not match inside "imprisoned".
 - Prints a table sorted by count, highest first, and writes the same table to Results.txt, along with how long the search took.
 
@@ -30,7 +30,7 @@ Both programs are solo work. I designed the game flow and the flowchart, wrote t
 
 ### Guessing game, board side
 
-The board code is in `outline/guessing_game/mbed_game.cpp`, written in the Keil online compiler with the mbed and TextLCD libraries.
+The board program, outlined in `outline/guessing_game/mbed_game.cpp`, was written in the Keil online compiler with the mbed and TextLCD libraries.
 
 The keypad has 16 keys in 4 rows and 4 columns. The code picks a column by writing its number, 0 to 3, as a binary value on the three column select lines, then checks the four row lines, so three lines are enough to scan all four columns. A lookup table turns the row and column into the character printed on the key. Writing a 16 bit pattern to the shift register lights the LED bar.
 
@@ -80,11 +80,11 @@ If the PC sends something that is not a clean number, including a number with ex
 
 ### Guessing game, PC side
 
-`outline/guessing_game/pc_host.c` opens the serial port using the rs232 library, waits for the Game_Begins line, then loops: ask for a guess, send it, print the board's answer. Serial text can arrive in pieces, so it collects each reply until the board has finished it before acting on it. It stops when it sees "Your score is" or "Game over".
+The PC program, outlined in `outline/guessing_game/pc_host.c`, opens the serial port using the rs232 library, waits for the Game_Begins line, then loops: ask for a guess, send it, print the board's answer. Serial text can arrive in pieces, so it collects each reply until the board has finished it before acting on it. It stops when it sees "Your score is" or "Game over".
 
 ### Keyword counter
 
-`outline/task_handler/task_handler.c` keeps the keywords in a doubly linked list. Each node holds the word, a count, and an index that records how much of the word has been matched so far. The search reads the big file one character at a time and feeds every character to every keyword's matcher, so the file is only read once no matter how many keywords there are. A match only counts when the character before the word and the character after it are not letters. At the end the list is sorted by count by repeatedly pulling out the node with the biggest count.
+The keyword counter, outlined in `outline/task_handler/task_handler.c`, keeps the keywords in a doubly linked list. Each node holds the word, a count, and an index that records how much of the word has been matched so far. The search reads the big file one character at a time and feeds every character to every keyword's matcher, so the file is only read once no matter how many keywords there are. A match only counts when the character before the word and the character after it are not letters. At the end the list is sorted by count by repeatedly pulling out the node with the biggest count.
 
 ## Source code
 
@@ -92,9 +92,9 @@ The source code is private. Selected parts are available to employers for techni
 
 ## What's in this repo
 
-- `outline/` outline files for the main programs: function names, structure and comments only. The working logic is in the private repository.
-- `media/` photos of the board at each stage of the game and an overview of the screens.
-- `media/demo/` the demo recordings, GIFs to watch here and one MP4 with captions.
+- `outline/`: outline files for the main programs: function names, structure and comments only. The working logic is in the private repository.
+- `media/`: photos of the board at each stage of the game and an overview of the screens.
+- `media/demo/`: the demo recordings, GIFs to watch here and one MP4 with captions.
 
 ## Demo
 
