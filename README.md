@@ -76,7 +76,7 @@ flowchart TD
 
 An example exchange, using the exact strings in the board code and the PC program. The board sends "Game_Begins" and then "Enter your guess:". The PC sends 20 and the board answers "Guess is too high." After 12 it answers "Guess is too low.", and after 16, the secret number, it answers "Your score is 3."
 
-If the PC sends something that is not a clean number, including a number with extra characters after it like 12abc, the board answers "That is not a number, try again.", and a number outside 1 to 30 gets "Number not in range (1 to 30), try again.". Neither counts as a guess.
+If the PC sends something that is not a clean number, including a number with extra characters after it like 12abc, the board answers "That is not a number, try again.", and a number outside 1 to 30 gets "Number not in range (1 to 30), try again." Neither counts as a guess.
 
 ### Guessing game, PC side
 
